@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حاسبة الحد الأدنى للأجور 2026</title>
+
+<style>
+body{
+  font-family: Arial;
+  direction: rtl;
+  background:#f4f6f9;
+  margin:0;
+  padding:10px;
+  text-align:center;
+}
+
+.header-container{
+  margin-bottom:15px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+
+.header-container img{
+  width:120px;
+  margin-bottom:10px;
+}
+
+.gift{
+  font-size:15px;
+  font-weight:bold;
+  margin-top:5px;
+}
+
+h1{
+  margin:5px;
+  font-size:28px;
+  color:red;
+  font-weight:bold;
+}
+
+.container{
+  display:flex;
+  gap:10px;
+  flex-direction:column;
+  justify-content:center;
+  max-width:500px;
+  margin:auto;
+}
+
+.table-section{
+  background:#fff;
+  border-radius:12px;
+  padding:12px;
+  width:100%;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+  box-sizing: border-box;
+  margin-bottom:10px;
+}
+
+.table-section h3{
+  margin-bottom:10px;
+  font-size:20px;
+}
+
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:7px;
+}
+
+.row:nth-child(even){
+  background:#f7f7f7;
+}
+
+label{
+  width:60%;
+  text-align:right;
+  font-weight:800;
+  font-size:17px;
+  color:#000;
+}
+
+input, select{
+  width:38%;
+  padding:9px;
+  font-size:16px;
+  text-align:center;
+  border-radius:6px;
+  border:1px solid #ccc;
+  box-sizing: border-box;
+}
+
+input[readonly]{
+  background:#eee;
+}
+
+.net-box{
+  margin-top:15px;
+  background:#fff;
+  border-radius:15px;
+  padding:15px;
+  box-shadow:0 3px 10px rgba(0,0,0,0.15);
+  max-width:500px;
+  margin:auto;
+}
+
+.net-title{
+  font-size:20px;
+  font-weight:900;
+  margin-bottom:10px;
+}
+
+.net-value{
+  font-size:28px;
+  font-weight:bold;
+}
+
+#supplementaryBonus{
+  color:red;
+}
+
+.buttons{
+  margin-top:15px;
+}
+
+button{
+  padding:12px 20px;
+  font-size:16px;
+  border:none;
+  border-radius:8px;
+  margin:5px;
+  cursor:pointer;
+}
+
+.clear{background:#dc3545;color:white;}
+.print{background:#007bff;color:white;}
+
+@media(max-width:768px){
+  .container{
+    width:100%;
+  }
+  input, select{
+    width:60%;
+  }
+  .net-box{
+    width:90%;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<div id="minWageCalculator">
+
+  <!-- Header -->
+  <div class="header-container">
+    <img src="90.png" alt="لوجو الموقع">
+    <div class="gift">🎁 هدية مجانية من قناة حسن أبو الحسن على اليوتيوب</div>
+    <h1>حاسبة الحد الأدنى للأجور 2026</h1>
+  </div>
+
+  <div class="container">
+
+    <!-- اختيار الدرجة الوظيفية -->
+    <div class="table-section">
+      <h3>💼 اختر الدرجة الوظيفية</h3>
+      <div class="row">
+        <label>الدرجة:</label>
+        <select id="degreeSelect">
+          <option>الدرجة الممتازة</option>
+          <option>الدرجة العالية</option>
+          <option>مدير عام / كبير</option>
+          <option>الدرجة الأولى</option>
+          <option>الدرجة الثانية</option>
+          <option>الدرجة الثالثة</option>
+          <option>الدرجة الرابعة</option>
+          <option>الدرجة الخامسة</option>
+          <option>الدرجة السادسة</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>الحد الأدنى للدرجة:</label>
+        <input type="number" id="minDegree" placeholder="7000 - 20000" oninput="updateMinDegree()">
+      </div>
+    </div>
+
+    <!-- عناصر وعاء الحد الأدنى -->
+    <div class="table-section">
+      <h3>💰 عناصر وعاء الحد الأدنى</h3>
+
+      <div class="row">
+        <label>إجمالي الراتب الشهري بالتأمينات:</label>
+        <input type="number" id="totalIncome" placeholder="اكتب الرقم" oninput="calculateTotals()">
+      </div>
+
+      <div class="row">
+        <label>نسبة الشهر من المكافآت والأعمال الإضافية:</label>
+        <input type="number" id="monthlyBonus" placeholder="اكتب الرقم" oninput="calculateTotals()">
+      </div>
+
+      <div class="row">
+        <label>إجمالي وعاء الحد الأدنى:</label>
+        <input type="number" id="totalMinWage" placeholder="0" readonly>
+      </div>
+
+    </div>
+
+    <!-- عناصر مستبعدة من الحد الأدنى -->
+    <div class="table-section">
+      <h3>❌ عناصر مستبعدة من الحد الأدنى</h3>
+
+      <div class="row">
+        <label>حافز جذب العمالة:</label>
+        <input type="number" id="ex1" placeholder="0" step="0.01" oninput="calculateTotals()">
+      </div>
+
+      <div class="row">
+        <label>الحافز التعويضي:</label>
+        <input type="number" id="ex2" placeholder="0" step="0.01" oninput="calculateTotals()">
+      </div>
+
+      <div class="row">
+        <label>الحافز الإضافي 2019:</label>
+        <input type="number" id="ex3" placeholder="0" step="0.01" oninput="calculateTotals()">
+      </div>
+
+      <div class="row">
+        <label>بدل تفرغ:</label>
+        <input type="number" id="ex4" placeholder="0" step="0.01" oninput="calculateTotals()">
+      </div>
+
+      <div class="row">
+        <label>بدل مناطق نائية:</label>
+        <input type="number" id="ex5" placeholder="0" step="0.01" oninput="calculateTotals()">
+      </div>
+
+      <div class="row">
+        <label>بدل المخاطر:</label>
+        <input type="number" id="ex6" placeholder="0" step="0.01" oninput="calculateTotals()">
+      </div>
+
+      <div class="row">
+        <label>إجمالي العناصر المستبعدة:</label>
+        <input type="number" id="totalExcluded" placeholder="0" readonly>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- صافي وعاء الحد الأدنى -->
+  <div class="net-box">
+    <div class="net-title">💰 صافي وعاء الحد الأدنى</div>
+    <div class="net-value" id="netMinWage">0</div>
+  </div>
+
+  <!-- الحد الأدنى للدرجة أسفل الصافي -->
+  <div class="net-box">
+    <div class="net-title">الحد الأدنى للدرجة</div>
+    <div class="net-value" id="displayMinDegree">0</div>
+  </div>
+
+  <!-- الحافز التكميلي -->
+  <div class="net-box">
+    <div class="net-title">الحافز التكميلي للحد الأدنى</div>
+    <div class="net-value" id="supplementaryBonus">0</div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="buttons">
+    <button class="clear" onclick="clearData()">مسح البيانات</button>
+    <button class="print" onclick="window.print()">طباعة</button>
+  </div>
+
+</div>
+
+<script>
+function calculateTotals() {
+  // عناصر وعاء الحد الأدنى
+  let income = parseFloat(document.getElementById("totalIncome").value) || 0;
+  let bonus = parseFloat(document.getElementById("monthlyBonus").value) || 0;
+  let totalMin = income + bonus;
+  document.getElementById("totalMinWage").value = totalMin.toFixed(2);
+
+  // عناصر مستبعدة
+  let ex1 = parseFloat(document.getElementById("ex1").value) || 0;
+  let ex2 = parseFloat(document.getElementById("ex2").value) || 0;
+  let ex3 = parseFloat(document.getElementById("ex3").value) || 0;
+  let ex4 = parseFloat(document.getElementById("ex4").value) || 0;
+  let ex5 = parseFloat(document.getElementById("ex5").value) || 0;
+  let ex6 = parseFloat(document.getElementById("ex6").value) || 0;
+
+  let totalExcluded = ex1 + ex2 + ex3 + ex4 + ex5 + ex6;
+  document.getElementById("totalExcluded").value = totalExcluded.toFixed(2);
+
+  // صافي وعاء الحد الأدنى
+  let net = totalMin - totalExcluded;
+  document.getElementById("netMinWage").innerText = net.toFixed(2);
+
+  // الحد الأدنى للدرجة
+  let minDegree = parseFloat(document.getElementById("minDegree").value) || 0;
+  document.getElementById("displayMinDegree").innerText = minDegree.toFixed(2);
+
+  // الحافز التكميلي للحد الأدنى
+  let supplementary = minDegree - net;
+  if(supplementary <= 0){
+    document.getElementById("supplementaryBonus").innerText = "لا يستحق حافز تكميلي للحد الأدنى";
+  } else {
+    document.getElementById("supplementaryBonus").innerText = supplementary.toFixed(2);
+  }
+}
+
+function updateMinDegree(){
+  calculateTotals();
+}
+
+function clearData() {
+  let inputs = document.querySelectorAll("input");
+  inputs.forEach(i => i.value = "");
+  document.getElementById("totalMinWage").value = 0;
+  document.getElementById("totalExcluded").value = 0;
+  document.getElementById("netMinWage").innerText = 0;
+  document.getElementById("displayMinDegree").innerText = 0;
+  document.getElementById("supplementaryBonus").innerText = 0;
+}
+</script>
+
+</body>
+</html>
